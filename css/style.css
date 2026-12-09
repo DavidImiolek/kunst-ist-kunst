@@ -20,13 +20,117 @@ body {
   background: var(--bg);
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ==============================
+   WATERCOLOR BACKGROUND BLOBS
+   ============================== */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Large lavender blob - top right */
+body::before {
+  top: 5%;
+  right: -5%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(160,145,190,0.12) 0%, rgba(160,145,190,0.04) 40%, transparent 70%);
+  filter: blur(30px);
+}
+
+/* Warm ochre blob - bottom left */
+body::after {
+  bottom: 10%;
+  left: -8%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(196,168,130,0.10) 0%, rgba(196,168,130,0.03) 45%, transparent 70%);
+  filter: blur(25px);
+}
+
+/* Watercolor decoration layer */
+.watercolor-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.watercolor-bg .blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.6;
+}
+
+/* Soft pink - mid right */
+.watercolor-bg .blob:nth-child(1) {
+  top: 25%;
+  right: 8%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(200,150,160,0.12) 0%, transparent 70%);
+}
+
+/* Sage/olive - mid left */
+.watercolor-bg .blob:nth-child(2) {
+  top: 55%;
+  left: 5%;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(170,180,140,0.09) 0%, transparent 70%);
+}
+
+/* Light gold - top center */
+.watercolor-bg .blob:nth-child(3) {
+  top: 8%;
+  left: 30%;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(210,185,130,0.10) 0%, transparent 70%);
+}
+
+/* Dusty lavender - bottom right */
+.watercolor-bg .blob:nth-child(4) {
+  bottom: 20%;
+  right: 15%;
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(150,140,180,0.08) 0%, transparent 70%);
+}
+
+/* Blush pink - bottom center */
+.watercolor-bg .blob:nth-child(5) {
+  bottom: 5%;
+  left: 40%;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle, rgba(190,140,150,0.10) 0%, transparent 70%);
+}
+
+/* Small gold accent dots */
+.watercolor-bg .blob:nth-child(6) {
+  top: 40%;
+  right: 30%;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, rgba(200,175,100,0.12) 0%, transparent 70%);
+  filter: blur(20px);
 }
 
 /* NAV */
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  background: rgba(250,249,247,0.92);
-  backdrop-filter: blur(12px);
+  background: rgba(250,249,247,0.85);
+  backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(0,0,0,0.06);
   padding: 0 2rem;
   display: flex; justify-content: space-between; align-items: center;
@@ -79,20 +183,7 @@ nav a:hover { color: var(--accent); }
   padding: 6rem 2rem 4rem;
   position: relative;
   overflow: hidden;
-}
-.hero::before {
-  content: '';
-  position: absolute; top: -20%; right: -10%;
-  width: 600px; height: 600px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(139,111,78,0.08) 0%, transparent 70%);
-}
-.hero::after {
-  content: '';
-  position: absolute; bottom: -10%; left: -5%;
-  width: 400px; height: 400px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(196,168,130,0.06) 0%, transparent 70%);
+  z-index: 1;
 }
 .hero-content { position: relative; z-index: 1; max-width: 700px; }
 .hero h1 {
@@ -139,7 +230,11 @@ nav a:hover { color: var(--accent); }
 }
 
 /* SECTIONS */
-section { padding: 6rem 2rem; }
+section {
+  padding: 6rem 2rem;
+  position: relative;
+  z-index: 1;
+}
 .container { max-width: 1100px; margin: 0 auto; }
 
 .section-label {
@@ -178,7 +273,10 @@ section { padding: 6rem 2rem; }
 }
 
 /* ANGEBOTE */
-.angebote { background: var(--bg-alt); }
+.angebote {
+  background: rgba(240,238,233,0.7);
+  backdrop-filter: blur(4px);
+}
 .angebote-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -186,7 +284,8 @@ section { padding: 6rem 2rem; }
   margin-top: 3rem;
 }
 .angebot-card {
-  background: var(--white);
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(8px);
   padding: 2.5rem 2rem;
   border: 1px solid rgba(0,0,0,0.06);
   transition: transform 0.3s, box-shadow 0.3s;
@@ -260,7 +359,7 @@ section { padding: 6rem 2rem; }
   width: 100%;
   padding: 0.875rem 1rem;
   border: 1.5px solid rgba(0,0,0,0.1);
-  background: var(--white);
+  background: rgba(255,255,255,0.8);
   font-family: inherit;
   font-size: 0.9rem;
   margin-bottom: 1rem;
@@ -280,6 +379,8 @@ footer {
   border-top: 1px solid rgba(0,0,0,0.06);
   color: var(--text-muted);
   font-size: 0.8rem;
+  position: relative;
+  z-index: 1;
 }
 footer a {
   color: var(--text-muted);
@@ -310,4 +411,9 @@ footer a:hover {
   .angebote-grid { grid-template-columns: 1fr; }
   .galerie-grid { grid-template-columns: repeat(2, 1fr); }
   section { padding: 4rem 1.5rem; }
+
+  /* Smaller blobs on mobile */
+  body::before { width: 300px; height: 300px; }
+  body::after { width: 250px; height: 250px; }
+  .watercolor-bg .blob { opacity: 0.4; }
 }
