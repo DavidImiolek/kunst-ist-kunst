@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impressum — Kunst ist Kunst</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Kunst ist Kunst</a>
+  <button class="nav-toggle" aria-label="Menü">
+    <span></span><span></span><span></span>
+  </button>
+  <ul>
+    <li><a href="index.html#about">Über mich</a></li>
+    <li><a href="index.html#angebote">Angebote</a></li>
+    <li><a href="index.html#galerie">Galerie</a></li>
+    <li><a href="index.html#kontakt">Kontakt</a></li>
+  </ul>
+</nav>
+
+<section style="padding-top: 8rem;">
+  <div class="container">
+    <span class="section-label">Rechtliches</span>
+    <h2 class="section-title">Impressum</h2>
+    <div style="color: var(--text-muted); max-width: 600px;">
+      <p><strong>Angaben gemäß § 5 TMG</strong></p>
+      <p>Vorname Nachname<br>Musterstraße 1<br>12345 Musterstadt</p>
+      <p><strong>Kontakt</strong><br>Telefon: 0123 456 7890<br>E-Mail: name@beispiel.de</p>
+      <p style="margin-top: 2rem;"><strong>Haftungsausschluss</strong></p>
+      <p>Die Inhalte dieser Website werden mit größtmöglicher Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann jedoch keine Gewähr übernommen werden.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2026 Kunst ist Kunst &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const navUl = document.querySelector('nav ul');
+  toggle.addEventListener('click', () => { toggle.classList.toggle('active'); navUl.classList.toggle('open'); });
+  navUl.querySelectorAll('a').forEach(link => { link.addEventListener('click', () => { toggle.classList.remove('active'); navUl.classList.remove('open'); }); });
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Datenschutz — Kunst ist Kunst</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Kunst ist Kunst</a>
+  <button class="nav-toggle" aria-label="Menü">
+    <span></span><span></span><span></span>
+  </button>
+  <ul>
+    <li><a href="index.html#about">Über mich</a></li>
+    <li><a href="index.html#angebote">Angebote</a></li>
+    <li><a href="index.html#galerie">Galerie</a></li>
+    <li><a href="index.html#kontakt">Kontakt</a></li>
+  </ul>
+</nav>
+
+<section style="padding-top: 8rem;">
+  <div class="container">
+    <span class="section-label">Rechtliches</span>
+    <h2 class="section-title">Datenschutzerklärung</h2>
+    <div style="color: var(--text-muted); max-width: 600px;">
+      <p><strong>1. Verantwortlicher</strong></p>
+      <p>Vorname Nachname<br>Musterstraße 1<br>12345 Musterstadt<br>E-Mail: name@beispiel.de</p>
+
+      <p style="margin-top: 1.5rem;"><strong>2. Hosting</strong></p>
+      <p>Diese Website wird über GitHub Pages gehostet. Anbieter ist die GitHub Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA. Beim Besuch dieser Website werden durch den Hostingprovider automatisch Informationen in sogenannten Server-Log-Dateien gespeichert, die Ihr Browser automatisch übermittelt (z.B. IP-Adresse, Browsertyp, Betriebssystem, Referrer-URL, Zeitpunkt der Anfrage).</p>
+
+      <p style="margin-top: 1.5rem;"><strong>3. Allgemeine Hinweise</strong></p>
+      <p>Diese Website erhebt keine personenbezogenen Daten über eigene Formulare oder Tracking-Tools. Es werden keine Cookies gesetzt. Externe Schriftarten werden von Google Fonts geladen — dabei kann eine Verbindung zu den Servern von Google hergestellt werden.</p>
+
+      <p style="margin-top: 1.5rem;"><strong>4. Ihre Rechte</strong></p>
+      <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer Daten. Bei Fragen wenden Sie sich an die oben genannte Kontaktadresse.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2026 Kunst ist Kunst &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const navUl = document.querySelector('nav ul');
+  toggle.addEventListener('click', () => { toggle.classList.toggle('active'); navUl.classList.toggle('open'); });
+  navUl.querySelectorAll('a').forEach(link => { link.addEventListener('click', () => { toggle.classList.remove('active'); navUl.classList.remove('open'); }); });
+</script>
+</body>
+</html>

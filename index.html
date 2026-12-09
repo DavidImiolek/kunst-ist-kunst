@@ -4,9 +4,128 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kunst ist Kunst</title>
+  <meta name="description" content="Kunsttherapie und Kunstpädagogik für Erwachsene — kreative Räume zum Entdecken, Gestalten und Wachsen.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <p>Seite im Aufbau.</p>
+
+<nav>
+  <a href="#" class="logo">Kunst ist Kunst</a>
+  <button class="nav-toggle" aria-label="Menü">
+    <span></span><span></span><span></span>
+  </button>
+  <ul>
+    <li><a href="#about">Über mich</a></li>
+    <li><a href="#angebote">Angebote</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Kunst, <em>Therapie</em> &amp; Pädagogik</h1>
+    <p>Kreative Räume für Erwachsene — entdecken, gestalten, wachsen.</p>
+    <a href="#angebote" class="btn">Angebote entdecken</a>
+    <a href="#kontakt" class="btn btn-outline">Kontakt</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-image">[ Foto ]</div>
+    <div class="about-text">
+      <span class="section-label">Über mich</span>
+      <h2 class="section-title">Kreativität als Weg zu sich selbst</h2>
+      <p>Hier kommt ein persönlicher Text — wer sie ist, was sie antreibt, ihr Hintergrund in Kunsttherapie und Kunstpädagogik.</p>
+      <p>Vielleicht ein zweiter Absatz über ihre Philosophie, ihre Arbeitsweise, was Teilnehmer erwartet.</p>
+    </div>
+  </div>
+</section>
+
+<section id="angebote" class="angebote">
+  <div class="container">
+    <span class="section-label">Angebote</span>
+    <h2 class="section-title">Was ich anbiete</h2>
+    <div class="angebote-grid">
+      <div class="angebot-card">
+        <div class="number">01</div>
+        <h3>Kunsttherapie</h3>
+        <p>Einzelsitzungen und Gruppenangebote — therapeutisches Arbeiten mit künstlerischen Mitteln.</p>
+      </div>
+      <div class="angebot-card">
+        <div class="number">02</div>
+        <h3>Kunstpädagogik</h3>
+        <p>Kurse und Workshops für Erwachsene — Techniken lernen, eigene Ausdrucksformen finden.</p>
+      </div>
+      <div class="angebot-card">
+        <div class="number">03</div>
+        <h3>Offenes Atelier</h3>
+        <p>Regelmäßige offene Abende zum freien kreativen Arbeiten in entspannter Atmosphäre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="galerie">
+  <div class="container">
+    <span class="section-label">Galerie</span>
+    <h2 class="section-title">Einblicke</h2>
+    <div class="galerie-grid">
+      <div class="galerie-item">Bild 1</div>
+      <div class="galerie-item">Bild 2</div>
+      <div class="galerie-item">Bild 3</div>
+      <div class="galerie-item">Bild 4</div>
+      <div class="galerie-item">Bild 5</div>
+      <div class="galerie-item">Bild 6</div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="container">
+    <span class="section-label">Kontakt</span>
+    <h2 class="section-title">Schreib mir</h2>
+    <div class="kontakt-inner">
+      <div class="kontakt-info">
+        <p>Du hast Fragen oder möchtest dich für einen Kurs anmelden? Melde dich gerne bei mir.</p>
+        <p><strong>E-Mail</strong><br><a href="mailto:name@beispiel.de">name@beispiel.de</a></p>
+        <p><strong>Telefon</strong><br>0123 456 7890</p>
+        <p><strong>Adresse</strong><br>Musterstraße 1<br>12345 Musterstadt</p>
+      </div>
+      <form class="kontakt-form" onsubmit="return false">
+        <input type="text" placeholder="Name" required>
+        <input type="email" placeholder="E-Mail" required>
+        <input type="text" placeholder="Betreff">
+        <textarea placeholder="Deine Nachricht" required></textarea>
+        <button type="submit" class="btn">Nachricht senden</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2026 Kunst ist Kunst &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+  </div>
+</footer>
+
+<script>
+  // Mobile navigation toggle
+  const toggle = document.querySelector('.nav-toggle');
+  const navUl = document.querySelector('nav ul');
+  toggle.addEventListener('click', () => {
+    toggle.classList.toggle('active');
+    navUl.classList.toggle('open');
+  });
+  // Close menu on link click
+  navUl.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      toggle.classList.remove('active');
+      navUl.classList.remove('open');
+    });
+  });
+</script>
+
 </body>
 </html>
