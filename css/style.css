@@ -161,6 +161,7 @@ section {
   align-items: center;
 }
 .about-image {
+  max-width: 280px;
   aspect-ratio: 4/5;
   background: var(--bg-alt);
   border-radius: 16px;
