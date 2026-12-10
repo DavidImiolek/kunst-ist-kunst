@@ -23,109 +23,6 @@ body {
   overflow-x: hidden;
 }
 
-/* ==============================
-   WATERCOLOR BACKGROUND BLOBS
-   ============================== */
-body::before,
-body::after {
-  content: '';
-  position: fixed;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Large lavender blob - top right */
-body::before {
-  top: 5%;
-  right: -5%;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(160,145,190,0.12) 0%, rgba(160,145,190,0.04) 40%, transparent 70%);
-  filter: blur(30px);
-}
-
-/* Warm ochre blob - bottom left */
-body::after {
-  bottom: 10%;
-  left: -8%;
-  width: 450px;
-  height: 450px;
-  background: radial-gradient(circle, rgba(196,168,130,0.10) 0%, rgba(196,168,130,0.03) 45%, transparent 70%);
-  filter: blur(25px);
-}
-
-/* Watercolor decoration layer */
-.watercolor-bg {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-}
-
-.watercolor-bg .blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(40px);
-  opacity: 0.6;
-}
-
-/* Soft pink - mid right */
-.watercolor-bg .blob:nth-child(1) {
-  top: 25%;
-  right: 8%;
-  width: 200px;
-  height: 200px;
-  background: radial-gradient(circle, rgba(200,150,160,0.12) 0%, transparent 70%);
-}
-
-/* Sage/olive - mid left */
-.watercolor-bg .blob:nth-child(2) {
-  top: 55%;
-  left: 5%;
-  width: 280px;
-  height: 280px;
-  background: radial-gradient(circle, rgba(170,180,140,0.09) 0%, transparent 70%);
-}
-
-/* Light gold - top center */
-.watercolor-bg .blob:nth-child(3) {
-  top: 8%;
-  left: 30%;
-  width: 180px;
-  height: 180px;
-  background: radial-gradient(circle, rgba(210,185,130,0.10) 0%, transparent 70%);
-}
-
-/* Dusty lavender - bottom right */
-.watercolor-bg .blob:nth-child(4) {
-  bottom: 20%;
-  right: 15%;
-  width: 240px;
-  height: 240px;
-  background: radial-gradient(circle, rgba(150,140,180,0.08) 0%, transparent 70%);
-}
-
-/* Blush pink - bottom center */
-.watercolor-bg .blob:nth-child(5) {
-  bottom: 5%;
-  left: 40%;
-  width: 160px;
-  height: 160px;
-  background: radial-gradient(circle, rgba(190,140,150,0.10) 0%, transparent 70%);
-}
-
-/* Small gold accent dots */
-.watercolor-bg .blob:nth-child(6) {
-  top: 40%;
-  right: 30%;
-  width: 80px;
-  height: 80px;
-  background: radial-gradient(circle, rgba(200,175,100,0.12) 0%, transparent 70%);
-  filter: blur(20px);
-}
-
 /* NAV */
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
@@ -137,10 +34,13 @@ nav {
   height: 64px;
 }
 nav .logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.25rem; font-weight: 600;
-  color: var(--text);
+  display: flex;
+  align-items: center;
   text-decoration: none;
+}
+nav .logo img {
+  height: 50px;
+  width: auto;
 }
 nav ul { list-style: none; display: flex; gap: 2rem; }
 nav a {
@@ -206,6 +106,7 @@ nav a:hover { color: var(--accent); }
 .btn {
   display: inline-block;
   padding: 0.875rem 2.25rem;
+  border-radius: 24px;
   background: var(--accent);
   color: var(--white);
   text-decoration: none;
@@ -262,6 +163,7 @@ section {
 .about-image {
   aspect-ratio: 4/5;
   background: var(--bg-alt);
+  border-radius: 16px;
   display: flex; align-items: center; justify-content: center;
   color: var(--text-muted);
   font-size: 0.875rem;
@@ -287,6 +189,7 @@ section {
   background: rgba(255,255,255,0.8);
   backdrop-filter: blur(8px);
   padding: 2.5rem 2rem;
+  border-radius: 16px;
   border: 1px solid rgba(0,0,0,0.06);
   transition: transform 0.3s, box-shadow 0.3s;
 }
@@ -321,6 +224,7 @@ section {
 .galerie-item {
   aspect-ratio: 1;
   background: var(--bg-alt);
+  border-radius: 12px;
   border: 1px solid rgba(0,0,0,0.06);
   display: flex; align-items: center; justify-content: center;
   color: var(--text-muted);
@@ -358,6 +262,7 @@ section {
 .kontakt-form textarea {
   width: 100%;
   padding: 0.875rem 1rem;
+  border-radius: 12px;
   border: 1.5px solid rgba(0,0,0,0.1);
   background: rgba(255,255,255,0.8);
   font-family: inherit;
@@ -412,8 +317,5 @@ footer a:hover {
   .galerie-grid { grid-template-columns: repeat(2, 1fr); }
   section { padding: 4rem 1.5rem; }
 
-  /* Smaller blobs on mobile */
-  body::before { width: 300px; height: 300px; }
-  body::after { width: 250px; height: 250px; }
-  .watercolor-bg .blob { opacity: 0.4; }
+  nav .logo img { height: 40px; }
 }
